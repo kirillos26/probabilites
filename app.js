@@ -326,6 +326,10 @@ document.getElementById('btn-home').addEventListener('click', () => {
   showScreen('screen-welcome');
 });
 
+document.getElementById('btn-home-header').addEventListener('click', () => {
+  showScreen('screen-welcome');
+});
+
 // ==================== INIT ====================
 
 buildWelcome();

@@ -176,7 +176,6 @@ body {
 .quiz-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 20px;
   background: var(--bleu);
   color: var(--blanc);
@@ -184,6 +183,25 @@ body {
   border-radius: 0 0 var(--radius) var(--radius);
   margin-bottom: 20px;
   box-shadow: var(--ombre);
+  width: 100%;
+}
+.header-main {
+  flex: 2;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.header-home {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.header-home .btn {
+  white-space: nowrap;
 }
 .series-title-block {
   font-size: 1rem;
