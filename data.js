@@ -1720,7 +1720,185 @@ const ALL_SERIES = [
         reference: "Cours, diapositive 8 — L'événement impossible."
       }
     ]
-  }
+  },
+  
+  {
+    id: "serie-roulette-russe",
+    name: "Roulette russe",
+    icon: "🔫",
+    questions: [
+        {
+        id: 1,
+        text: "Un revolver possède 6 chambres, dont 1 contient une balle. Si le barillet est bien mélangé, quelle est la probabilité que le premier tir parte ?",
+        options: [
+            { text: "1/6 ≈ 16,7 %", correct: true },
+            { text: "1/5 = 20 %", correct: false },
+            { text: "1/2 = 50 %", correct: false },
+            { text: "5/6 ≈ 83,3 %", correct: false }
+        ],
+        explanation: "Il y a 1 issue dangereuse sur 6 issues possibles, donc la probabilité est 1/6.",
+        wrongExplanations: {
+            "1/5 = 20 %": "Au premier tir, il y a encore 6 chambres possibles, pas 5.",
+            "1/2 = 50 %": "Il n'y a pas 2 issues équiprobables, mais 6.",
+            "5/6 ≈ 83,3 %": "5/6 correspond à la probabilité que le tir ne parte pas."
+        },
+        reference: "Probabilité classique : P(A) = card(A) / card(S)."
+        },
+        {
+        id: 2,
+        text: "Dans la même situation, quelle est la probabilité que le premier tir ne parte PAS ?",
+        options: [
+            { text: "5/6 ≈ 83,3 %", correct: true },
+            { text: "1/6 ≈ 16,7 %", correct: false },
+            { text: "1/5 = 20 %", correct: false },
+            { text: "0 %", correct: false }
+        ],
+        explanation: "Il y a 5 chambres vides sur 6, donc la probabilité de survivre au premier tir est 5/6.",
+        wrongExplanations: {
+            "1/6 ≈ 16,7 %": "1/6 est la probabilité que la balle parte.",
+            "1/5 = 20 %": "Il y a 6 chambres au départ, pas 5.",
+            "0 %": "Le premier tir peut très bien ne pas partir."
+        },
+        reference: "Événement contraire : P(A') = 1 - P(A)."
+        },
+        {
+        id: 3,
+        text: "Le premier tir n'est pas parti. Si on NE REMÉLANGE PAS le barillet, quelle est la probabilité que le deuxième tir parte ?",
+        options: [
+            { text: "1/5 = 20 %", correct: true },
+            { text: "1/6 ≈ 16,7 %", correct: false },
+            { text: "1/4 = 25 %", correct: false },
+            { text: "5/6 ≈ 83,3 %", correct: false }
+        ],
+        explanation: "Comme une chambre vide a déjà été utilisée et qu'on ne remélange pas, il reste 5 chambres possibles, dont 1 avec la balle. Donc la probabilité est 1/5.",
+        wrongExplanations: {
+            "1/6 ≈ 16,7 %": "Cette probabilité vaut seulement avant tout premier tir.",
+            "1/4 = 25 %": "Après un seul tir raté, il reste 5 chambres, pas 4.",
+            "5/6 ≈ 83,3 %": "5/6 serait la probabilité de ne pas tirer la balle au premier coup."
+        },
+        reference: "Probabilité conditionnelle intuitive sans remise."
+        },
+        {
+        id: 4,
+        text: "Le premier tir n'est pas parti. Si on REMÉLANGE complètement le barillet avant le deuxième tir, quelle est la probabilité que le deuxième tir parte ?",
+        options: [
+            { text: "1/6 ≈ 16,7 %", correct: true },
+            { text: "1/5 = 20 %", correct: false },
+            { text: "1/3 ≈ 33,3 %", correct: false },
+            { text: "5/6 ≈ 83,3 %", correct: false }
+        ],
+        explanation: "En remélangeant complètement, on revient à la situation de départ : 1 balle parmi 6 chambres, donc 1/6.",
+        wrongExplanations: {
+            "1/5 = 20 %": "1/5 vaut seulement si on ne remélange pas après un tir raté.",
+            "1/3 ≈ 33,3 %": "Il n'y a pas 3 chambres possibles, mais 6 après remélange.",
+            "5/6 ≈ 83,3 %": "5/6 est la probabilité complémentaire : ne pas tirer la balle."
+        },
+        reference: "Situation réinitialisée après remélange."
+        },
+        {
+        id: 5,
+        text: "Sans remélanger le barillet, quelle est la probabilité de survivre aux DEUX premiers tirs ?",
+        options: [
+            { text: "5/6 × 4/5 = 4/6 = 2/3 ≈ 66,7 %", correct: true },
+            { text: "5/6 × 5/6 = 25/36 ≈ 69,4 %", correct: false },
+            { text: "4/6 ≈ 16,7 %", correct: false },
+            { text: "1/6 × 1/5 = 1/30 ≈ 3,3 %", correct: false }
+        ],
+        explanation: "Survivre aux deux premiers tirs signifie : rater la balle au 1er tir puis encore au 2e sans remélange. Donc 5/6 puis 4/5, ce qui donne 4/6 = 2/3.",
+        wrongExplanations: {
+            "5/6 × 5/6 = 25/36 ≈ 69,4 %": "Cette multiplication conviendrait si on remélangeait à chaque fois.",
+            "4/6 ≈ 16,7 %": "4/6 vaut 2/3, donc environ 66,7 %, pas 16,7 %.",
+            "1/6 × 1/5 = 1/30 ≈ 3,3 %": "Cette expression calcule deux tirs mortels successifs, ce qui n'a pas de sens ici."
+        },
+        reference: "Probabilités successives sans remise."
+        },
+        {
+        id: 6,
+        text: "Sans remélanger, quelle est la probabilité que la balle parte AU PLUS TARD au deuxième tir ?",
+        options: [
+            { text: "2/6 = 1/3 ≈ 33,3 %", correct: true },
+            { text: "1/6 ≈ 16,7 %", correct: false },
+            { text: "5/6 ≈ 83,3 %", correct: false },
+            { text: "1/30 ≈ 3,3 %", correct: false }
+        ],
+        explanation: "La balle peut partir soit au premier tir, soit au deuxième. Sans remélange, cela revient à 1/6 + 1/5×5/6 = 1/6 + 1/6 = 2/6 = 1/3. On peut aussi voir que la balle doit être dans l'une des 2 premières chambres sur 6.",
+        wrongExplanations: {
+            "1/6 ≈ 16,7 %": "Cela ne compte que le premier tir.",
+            "5/6 ≈ 83,3 %": "5/6 est la probabilité de survivre au premier tir.",
+            "1/30 ≈ 3,3 %": "Cette valeur ne correspond pas à l'événement demandé."
+        },
+        reference: "Union de cas favorables sur les 2 premières positions."
+        },
+        {
+        id: 7,
+        text: "Sans remélanger, après deux tirs ratés, quelle est la probabilité que le TROISIÈME tir parte ?",
+        options: [
+            { text: "1/4 = 25 %", correct: true },
+            { text: "1/6 ≈ 16,7 %", correct: false },
+            { text: "1/3 ≈ 33,3 %", correct: false },
+            { text: "3/4 = 75 %", correct: false }
+        ],
+        explanation: "Deux chambres vides ont déjà été consommées. Il reste donc 4 chambres possibles, dont 1 avec la balle. La probabilité est 1/4.",
+        wrongExplanations: {
+            "1/6 ≈ 16,7 %": "Cette probabilité n'est vraie qu'avant le premier tir.",
+            "1/3 ≈ 33,3 %": "Après deux tirs ratés, il reste 4 chambres, pas 3.",
+            "3/4 = 75 %": "3/4 est la probabilité de survivre au troisième tir."
+        },
+        reference: "Probabilité conditionnelle intuitive sans remise."
+        },
+        {
+        id: 8,
+        text: "Si on remélange avant CHAQUE tir, quelle est la probabilité de survivre à deux tirs successifs ?",
+        options: [
+            { text: "(5/6)² = 25/36 ≈ 69,4 %", correct: true },
+            { text: "5/6 × 4/5 = 2/3 ≈ 66,7 %", correct: false },
+            { text: "1/6 × 1/6 = 1/36 ≈ 2,8 %", correct: false },
+            { text: "10/12 = 5/6 ≈ 83,3 %", correct: false }
+        ],
+        explanation: "Avec remélange à chaque fois, chaque tir redevient indépendant avec une probabilité de survie de 5/6. Donc la probabilité de survivre à deux tirs est (5/6)².",
+        wrongExplanations: {
+            "5/6 × 4/5 = 2/3 ≈ 66,7 %": "Cette formule vaut sans remélange.",
+            "1/6 × 1/6 = 1/36 ≈ 2,8 %": "Cela calcule la probabilité que la balle parte deux fois, ce qui n'est pas l'événement demandé.",
+            "10/12 = 5/6 ≈ 83,3 %": "Cela ne représente pas deux tirs successifs."
+        },
+        reference: "Épreuves répétées avec remise."
+        },
+        {
+        id: 9,
+        text: "Quelle affirmation est correcte ?",
+        options: [
+            { text: "Sans remélange, la probabilité de tirer la balle augmente après chaque tir raté.", correct: true },
+            { text: "Sans remélange, la probabilité reste toujours 1/6.", correct: false },
+            { text: "Avec remélange, la probabilité augmente après chaque tir raté.", correct: false },
+            { text: "Avec ou sans remélange, la probabilité devient nulle après un tir raté.", correct: false }
+        ],
+        explanation: "Sans remélange, chaque tir raté retire une chambre vide, donc la balle représente une plus grande part des chambres restantes. Avec remélange, on revient toujours à 1/6.",
+        wrongExplanations: {
+            "Sans remélange, la probabilité reste toujours 1/6.": "Faux : après un tir raté, elle passe à 1/5, puis 1/4, etc.",
+            "Avec remélange, la probabilité augmente après chaque tir raté.": "Faux : avec remélange, la probabilité redevient 1/6 à chaque fois.",
+            "Avec ou sans remélange, la probabilité devient nulle après un tir raté.": "Au contraire, elle reste positive."
+        },
+        reference: "Différence entre remise et absence de remise."
+        },
+        {
+        id: 10,
+        text: "Sans remélanger, quelle est la probabilité de survivre aux TROIS premiers tirs ?",
+        options: [
+            { text: "5/6 × 4/5 × 3/4 = 3/6 = 1/2 = 50 %", correct: true },
+            { text: "(5/6)³ ≈ 57,9 %", correct: false },
+            { text: "1/3 ≈ 33,3 %", correct: false },
+            { text: "1/2 = 50 % parce qu'on devine au hasard", correct: false }
+        ],
+        explanation: "Sans remélange, survivre trois fois de suite donne 5/6 puis 4/5 puis 3/4. Le produit se simplifie en 3/6 = 1/2.",
+        wrongExplanations: {
+            "(5/6)³ ≈ 57,9 %": "Cette formule serait correcte si on remélangeait avant chaque tir.",
+            "1/3 ≈ 33,3 %": "1/3 correspond plutôt à la probabilité que la balle soit dans l'une des deux premières chambres.",
+            "1/2 = 50 % parce qu'on devine au hasard": "Le résultat 1/2 est juste, mais le raisonnement est faux : il vient du calcul des probabilités successives."
+        },
+        reference: "Probabilités successives sans remise."
+        }
+    ]
+}
 ];
 
 // ============================================================

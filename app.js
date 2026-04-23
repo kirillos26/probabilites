@@ -51,7 +51,7 @@ function buildResume() {
 
 function startSeries(serie) {
   currentSeries = serie;
-  questions = shuffle(serie.questions).map(q => ({
+  questions = serie.questions.map(q => ({
     ...q,
     options: shuffle(q.options)
   }));
